@@ -1,17 +1,24 @@
 import { useEffect, useState } from "react";
 import { getCategories } from "../../services/categoryServices.js";
-import { createItem, getItems } from "../../services/itemServices.js";
+import { createItem } from "../../services/itemServices.js";
+import { getSeasons } from "../../services/seasonsServices.js";
+import { useNavigate } from "react-router-dom";
 
-export const NewItemForm = ({
-  seasons,
-  userChoices,
-  setUserChoices,
-  setItems,
-}) => {
+export const NewItemForm = () => {
   const [categories, setCategories] = useState([]);
+  const [seasons, setSeasons] = useState([]);
+  const [userChoices, setUserChoices] = useState({
+    name: "",
+    imageUrl: "",
+    seasonId: 0,
+    categoryId: 0,
+  });
+
+  const navigate = useNavigate();
 
   useEffect(() => {
     getCategories().then(setCategories);
+    getSeasons().then(setSeasons);
   }, []);
 
   const handleSaveItem = (e) => {
@@ -23,13 +30,14 @@ export const NewItemForm = ({
       userChoices.categoryId
     ) {
       createItem(userChoices).then(() => {
-        getItems().then(setItems);
-        setUserChoices({
-          name: "",
-          imageUrl: "",
-          seasonId: 0,
-          categoryId: 0,
-        });
+        navigate("/");
+        // getItems().then(setItems);
+        // setUserChoices({
+        //   name: "",
+        //   imageUrl: "",
+        //   seasonId: 0,
+        //   categoryId: 0,
+        // });
       });
     } else alert("You missed a field, doofus!");
   };
